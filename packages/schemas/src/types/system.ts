@@ -26,6 +26,7 @@ export enum StorageProvider {
   AzureStorage = 'AzureStorage',
   S3Storage = 'S3Storage',
   GoogleStorage = 'GoogleStorage',
+  LocalFileSystemStorage = 'LocalFileSystemStorage',
 }
 
 const basicConfig = {
@@ -54,6 +55,11 @@ export const storageProviderDataGuard = z.discriminatedUnion('provider', [
     projectId: z.string(),
     keyFilename: z.string(),
     bucketName: z.string(),
+    ...basicConfig,
+  }),
+  z.object({
+    provider: z.literal(StorageProvider.LocalFileSystemStorage),
+    basePath: z.string(),
     ...basicConfig,
   }),
 ]);

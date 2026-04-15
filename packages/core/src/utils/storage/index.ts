@@ -2,6 +2,7 @@ import type { StorageProviderData } from '@logto/schemas';
 
 import { buildAzureStorage } from './azure-storage.js';
 import { buildGoogleStorage } from './google-storage.js';
+import { buildLocalFileSystemStorage } from './local-file-system-storage.js';
 import { buildS3Storage } from './s3-storage.js';
 import type { UploadFile } from './types.js';
 
@@ -15,6 +16,11 @@ export const buildUploadFile = (config: StorageProviderData): UploadFile | Uploa
   if (config.provider === 'GoogleStorage') {
     const { projectId, keyFilename, bucketName } = config;
     const storage = buildGoogleStorage(projectId, keyFilename, bucketName);
+
+    return storage.uploadFile;
+  }
+  if (config.provider === 'LocalFileSystemStorage') {
+    const storage = buildLocalFileSystemStorage(config.basePath);
 
     return storage.uploadFile;
   }
